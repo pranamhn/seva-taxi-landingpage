@@ -3,27 +3,24 @@ import { ArrowRightIcon as ArrowRight, ChartBarIcon as BarChart3, ArrowSquareOut
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import PageHeader from "@/components/layout/PageHeader";
-import FleetOperatorDirectory from "@/components/sections/FleetOperatorDirectory";
 import LeadForm from "@/components/sections/LeadForm";
 import { CONTACT_WHATSAPP_URL, SUPPORT_EMAIL } from "@/lib/site";
-import { FLEET_COMPANY_COUNT, FLEET_TOTAL_VEHICLES } from "@/lib/fleet-companies";
 import type { Locale } from "@/lib/i18n";
 
 const BENEFIT_ICONS: PhosphorIcon[] = [TrendingUp, BarChart3, Zap, ShieldCheck];
 const MODULE_ICONS: PhosphorIcon[] = [MapPin, Users, Wrench];
 
-const total = (locale: Locale) => FLEET_TOTAL_VEHICLES.toLocaleString(locale === "en" ? "en-US" : "id-ID");
 
 export const FLEET_COPY = {
   id: {
     metaTitle: "Mitra Fleet Operator & Ekosistem Armada",
-    metaDescription: `Ekosistem kemitraan fleet operator SEVA menghubungkan ${total("id")} unit kendaraan dari ${FLEET_COMPANY_COUNT} perusahaan mitra dengan teknologi manajemen armada terpadu.`,
+    metaDescription: "Ekosistem kemitraan fleet operator SEVA menghubungkan armada taksi, rental, dan kendaraan listrik dengan teknologi manajemen armada terpadu.",
     badge: "EKOSISTEM MITRA ARMADA // FLEET PARTNERS",
     title: "Kemitraan Fleet Partners & Manajemen Armada",
-    subtitle: `Bergabunglah bersama ${total("id")} unit armada yang telah terhubung dalam ekosistem SEVA. Maksimalkan utilisasi armada taksi, rental mobil, shuttle, dan kendaraan komersial Anda bersama platform mobilitas SEVA.`,
+    subtitle: `Bergabunglah dengan ekosistem armada SEVA. Maksimalkan utilisasi armada taksi, rental mobil, shuttle, dan kendaraan komersial Anda bersama platform mobilitas SEVA.`,
     metrics: [
-      { label: "Total Armada Terhubung", value: `${total("id")} Unit`, hint: `${FLEET_COMPANY_COUNT} Perusahaan Mitra Terdaftar` },
-      { label: "Perusahaan Terdaftar", value: `${FLEET_COMPANY_COUNT} Operator`, hint: "Taksi, Rental & EV" },
+      { label: "Jenis Armada", value: "Taksi, Rental & EV", hint: "Kendaraan komersial" },
+      { label: "Biaya Platform", value: "5%", hint: "Tanpa biaya tersembunyi" },
       { label: "Skema Bagi Hasil", value: "Hingga 95%", hint: "Pencairan harian H+0" },
     ],
     fmsEyebrow: "SEVA FLEET MANAGEMENT SYSTEM (FMS)",
@@ -72,13 +69,13 @@ export const FLEET_COPY = {
   },
   en: {
     metaTitle: "Fleet Operator Partners",
-    metaDescription: `SEVA's fleet partner network connects ${total("en")} vehicles from ${FLEET_COMPANY_COUNT} partner companies with integrated fleet management technology.`,
+    metaDescription: "SEVA's fleet partner network connects taxi, rental, and electric vehicle fleets with integrated fleet management technology.",
     badge: "FLEET PARTNER NETWORK // FLEET PARTNERS",
     title: "Fleet Partnerships & Fleet Management",
-    subtitle: `Join the ${total("en")} vehicles already connected to SEVA. Get more out of your taxis, rental cars, shuttles, and commercial vehicles with the SEVA mobility platform.`,
+    subtitle: `Join the SEVA fleet ecosystem. Get more out of your taxis, rental cars, shuttles, and commercial vehicles with the SEVA mobility platform.`,
     metrics: [
-      { label: "Connected Vehicles", value: `${total("en")} Vehicles`, hint: `${FLEET_COMPANY_COUNT} Registered Partner Companies` },
-      { label: "Registered Companies", value: `${FLEET_COMPANY_COUNT} Operators`, hint: "Taxi, Rental & EV" },
+      { label: "Fleet Types", value: "Taxi, Rental & EV", hint: "Commercial vehicles" },
+      { label: "Platform Fee", value: "5%", hint: "No hidden fees" },
       { label: "Revenue Share", value: "Up to 95%", hint: "Same-day payouts" },
     ],
     fmsEyebrow: "SEVA FLEET MANAGEMENT SYSTEM (FMS)",
@@ -142,8 +139,6 @@ export default function FleetPartnersPage({ locale }: { locale: Locale }) {
           breadcrumbs={[{ label: "Fleet Partners" }]}
           metrics={t.metrics}
         />
-
-        <FleetOperatorDirectory locale={locale} />
 
         {/* Fleet Management System (FMS) SEVA Showcase & Direct CTA ke sevaqu.com */}
         <section className="py-12 sm:py-16 bg-gradient-to-b from-slate-50/70 to-white border-b border-slate-200/80">

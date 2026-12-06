@@ -5,7 +5,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type * as Leaflet from "leaflet";
 import { AirplaneTiltIcon as Plane, TrainIcon as Train, CarIcon as Car, MotorcycleIcon as Bike, PackageIcon as Package, ArrowRightIcon as ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { REGION_POLYGONS, type RegionGroup } from "@/lib/coverage-geo";
-import { FLEET_TOTAL_VEHICLES } from "@/lib/fleet-companies";
 import type { Locale } from "@/lib/i18n";
 
 type ZoneType = "hub" | "core" | "metropolitan";
@@ -220,7 +219,6 @@ const COPY: Record<
     title: string;
     intro: string;
     allActive: string;
-    vehicles: (n: string) => string;
     filterLabel: string;
     mapLabel: string;
     loading: string;
@@ -242,7 +240,6 @@ const COPY: Record<
     intro:
       "Batas wilayah administratif Jakarta, Bogor, Depok, Tangerang, dan Bekasi beserta hub bandara dan stasiun transit yang terlayani SEVA.",
     allActive: "Seluruh Zona Aktif 24/7",
-    vehicles: (n) => `${n} Armada Terpantau`,
     filterLabel: "Filter titik",
     mapLabel: "Peta wilayah operasional SEVA di Jabodetabek",
     loading: "Memuat peta…",
@@ -263,7 +260,6 @@ const COPY: Record<
     intro:
       "Administrative boundaries of Jakarta, Bogor, Depok, Tangerang, and Bekasi, plus the airport and transit hubs SEVA serves.",
     allActive: "All Areas Active 24/7",
-    vehicles: (n) => `${n} Partner Vehicles`,
     filterLabel: "Filter points",
     mapLabel: "Map of SEVA service areas in Greater Jakarta",
     loading: "Loading map…",
@@ -531,10 +527,6 @@ export default function CoverageMap({ locale = "id" }: { locale?: Locale }) {
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
                 </span>
                 {t.allActive}
-              </span>
-              <span className="text-slate-300 text-xs hidden sm:inline">/</span>
-              <span className="text-slate-600 text-xs tabular-nums hidden sm:inline">
-                {t.vehicles(FLEET_TOTAL_VEHICLES.toLocaleString(t.numberLocale))}
               </span>
             </div>
 

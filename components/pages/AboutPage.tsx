@@ -21,7 +21,6 @@ import PageHeader from "@/components/layout/PageHeader";
 import AppDownload from "@/components/sections/AppDownload";
 import { FARES } from "@/lib/articles";
 import { CITY_DIRECTORY } from "@/lib/cities";
-import { FLEET_COMPANIES, FLEET_COMPANY_COUNT, FLEET_TOTAL_VEHICLES } from "@/lib/fleet-companies";
 import { localePath, type Locale } from "@/lib/i18n";
 import {
   LEGAL_NAME,
@@ -46,7 +45,6 @@ export const ABOUT_COPY = {
     crumb: "Tentang Kami",
     metrics: [
       { label: "Wilayah", value: `${CITY_DIRECTORY.length} Kota/Kab`, hint: "Jabodetabek" },
-      { label: "Armada", value: `${num(FLEET_TOTAL_VEHICLES, "id")}+ Unit`, hint: `${FLEET_COMPANY_COUNT} Operator` },
       { label: "Bagi Hasil", value: "95% Driver", hint: "Fee platform 5%" },
       { label: "Pencairan", value: "H+0 Harian", hint: "Tanpa potongan" },
     ],
@@ -155,7 +153,6 @@ export const ABOUT_COPY = {
     crumb: "About Us",
     metrics: [
       { label: "Coverage", value: `${CITY_DIRECTORY.length} Regions`, hint: "Greater Jakarta" },
-      { label: "Fleet", value: `${num(FLEET_TOTAL_VEHICLES, "en")}+ Units`, hint: `${FLEET_COMPANY_COUNT} Operators` },
       { label: "Split", value: "95% Driver", hint: "5% platform fee" },
       { label: "Payout", value: "Daily H+0", hint: "Zero hidden fees" },
     ],
@@ -290,8 +287,6 @@ const SERVICES_DATA = [
     href: "/services/food",
   },
 ];
-
-const partnerLogos = FLEET_COMPANIES.filter((c) => c.logo);
 
 const H2 = "text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 tracking-tight";
 const LINK = "inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#225FD2] hover:text-[#194cb0] transition-colors";
@@ -502,46 +497,6 @@ export default function AboutPage({ locale }: { locale: Locale }) {
             </div>
           </div>
         </section>
-
-        {/* 5. Partner Fleet Operators */}
-        {partnerLogos.length > 0 && (
-          <section className="py-12 sm:py-16 bg-white">
-            <div className={CONTAINER}>
-              <div className="flex items-end justify-between gap-4 mb-6">
-                <div>
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-[#225FD2] font-semibold">
-                    {t.partnersEyebrow}
-                  </span>
-                  <h2 className={H2}>{t.partnersTitle}</h2>
-                </div>
-                <Link href={lp("/partner/fleet")} className={LINK}>
-                  <span>{t.partnersCta}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                {partnerLogos.map((c) => (
-                  <div
-                    key={c.name}
-                    className="p-3 rounded-xl bg-white border border-slate-200 flex flex-col items-center justify-center text-center gap-2"
-                  >
-                    <div className="h-10 w-full flex items-center justify-center">
-                      <Image
-                        src={c.logo!}
-                        alt={c.name}
-                        width={120}
-                        height={40}
-                        className="max-h-8 w-auto object-contain"
-                      />
-                    </div>
-                    <span className="text-[11px] font-semibold text-slate-800 truncate w-full">{c.name}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
 
         {/* 6. Safety Standards */}
         <section className="py-12 sm:py-16 bg-slate-50/70 border-y border-slate-200/80">
